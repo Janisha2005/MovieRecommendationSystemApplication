@@ -1,47 +1,42 @@
 # Movie Recommendation System
 
-A Python-based movie recommendation project with a Streamlit interface. The project explores how movie metadata and user preferences can be used to produce personalised suggestions.
+A Streamlit application that recommends movies using content-based filtering. It builds TF-IDF vectors from the selected movie metadata field and ranks other movies by cosine similarity.
 
-## Project workflow
+## Dataset
 
-- Load and inspect the movie dataset using Pandas.
-- Clean and preprocess the available movie and user fields.
-- Explore movie popularity, genres, ratings, and user activity.
-- Apply similarity-based recommendation methods.
-- Present movie search and recommendation results through Streamlit.
+- `Indian_movies.csv` — source movie dataset.
+- Expected fields: `Title` (or `Movie Names`), `Links`, `Year`, `Genere`, and `Description`.
+- The application supports the original `Movie Names` title column by renaming it to `Title`.
 
-## Recommendation approach
+## Recommendation method
 
-The project brief describes content-based similarity and collaborative-filtering approaches as part of the recommendation workflow. Check the notebook implementation before treating every described algorithm or evaluation metric as completed. The repository should clearly identify the final method actually used.
+1. Load and validate the movie dataset.
+2. Convert either the genre (`Genere`) or description text into TF-IDF vectors.
+3. Calculate cosine similarity between the selected movie and the remaining movies.
+4. Display the five highest-scoring non-identical titles with available metadata.
 
-## Technology
-
-- Python
-- Pandas
-- Scikit-learn
-- Streamlit
-- Jupyter Notebook
+This is content-based similarity. It does not implement collaborative filtering or learn from individual user ratings.
 
 ## Run locally
 
-1. Clone the repository.
-2. Install the dependencies used by the notebook and application.
-3. Place the required dataset and any model or similarity artefacts in the paths expected by the code.
-4. Run the Streamlit entry point:
-
 ```bash
-streamlit run app.py
+python -m venv .venv
+# Windows:
+.venv\Scripts\activate
+# macOS/Linux:
+source .venv/bin/activate
+
+python -m pip install -r requirements.txt
+streamlit run main1.py
 ```
 
-If the entry-point filename differs, use the application script present in the repository.
+The dataset must be present beside `main1.py`. Poster display requires internet access and valid image URLs in the `Links` column.
 
-## Evaluation and limitations
+## Validation and limitations
 
-Recommendation quality should be evaluated with an appropriate ranking or rating metric such as Precision@K, Recall@K, or RMSE, depending on the implemented method. Do not report these metrics unless they have been calculated on a documented test split. Recommendations are for demonstration and learning, not a production recommendation service.
+GitHub Actions checks Python syntax and notebook JSON structure. It does not measure recommendation quality or execute the full Streamlit application.
 
-## Screenshots
-
-The original project screenshots are retained in the repository's previous documentation history. Add current screenshots here after verifying they match the latest application.
+Recommendations depend on metadata quality and the selected text field. Similarity scores are not ratings or evidence that a user will like a movie. The dataset may contain incomplete or stale metadata.
 
 ## Author
 
