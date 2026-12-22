@@ -45,9 +45,12 @@ def recommend_movies(data, selected_title, feature, limit=5):
         return data.iloc[0:0]
 
     vectorizer = TfidfVectorizer(stop_words="english")
-    matrix = vectorizer.fit_transform(text_values)
-    scores = cosine_similarity(matrix, matrix[data.index[data["Title"] == selected_title][0]]).ravel()
+    try:
+        matrix = vectorizer.fit_transform(text_values)
+    except ValueError:
+        return data.iloc[0:0]
     selected_index = data.index[data["Title"] == selected_title][0]
+    scores = cosine_similarity(matrix, matrix[selected_index]).ravel()
     ranked_indices = scores.argsort()[::-1]
     ranked_indices = [i for i in ranked_indices if i != selected_index and scores[i] > 0]
     return data.iloc[ranked_indices[:limit]]
