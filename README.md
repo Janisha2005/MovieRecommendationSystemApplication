@@ -1,65 +1,48 @@
-**NAME:** JANISHA.S
+# Movie Recommendation System
 
-**COMPANY:**  CODTECH IT SOLUTIONS
+A Python-based movie recommendation project with a Streamlit interface. The project explores how movie metadata and user preferences can be used to produce personalised suggestions.
 
-**ID:** CT08DS643
+## Project workflow
 
-**Domain:** Data Science
+- Load and inspect the movie dataset using Pandas.
+- Clean and preprocess the available movie and user fields.
+- Explore movie popularity, genres, ratings, and user activity.
+- Apply similarity-based recommendation methods.
+- Present movie search and recommendation results through Streamlit.
 
-**Duration:** 12th December 2024 To 12th January 2024
+## Recommendation approach
 
-**Mentor:** Neela Santhosh Kumar
+The project brief describes content-based similarity and collaborative-filtering approaches as part of the recommendation workflow. Check the notebook implementation before treating every described algorithm or evaluation metric as completed. The repository should clearly identify the final method actually used.
 
-## Overview of the project
-### Project: Movie Recommendation System
-### Objective:
-**The objective of building a Movie Recommendation System is to provide personalized movie suggestions to users based on their preferences, viewing history, or similarities with other users. This system can demonstrate the complete data science workflow, integrating machine learning techniques with a user-friendly interface built using Streamlit.** 
+## Technology
 
-### Key Activities: 
-**Data Ingestion and Preprocessing:**
+- Python
+- Pandas
+- Scikit-learn
+- Streamlit
+- Jupyter Notebook
 
-Load a movie dataset using pandas.
+## Run locally
 
-Clean and preprocess data by handling missing values, duplicates, or inconsistencies.
+1. Clone the repository.
+2. Install the dependencies used by the notebook and application.
+3. Place the required dataset and any model or similarity artefacts in the paths expected by the code.
+4. Run the Streamlit entry point:
 
-**Exploratory Data Analysis (EDA):**
+```bash
+streamlit run app.py
+```
 
-Analyze trends like popular genres, top-rated movies, or active users using visualizations.
+If the entry-point filename differs, use the application script present in the repository.
 
-**Content-Based Filtering:**
+## Evaluation and limitations
 
-Recommend movies similar to a user's liked movies using features like genres, actors, or descriptions.
+Recommendation quality should be evaluated with an appropriate ranking or rating metric such as Precision@K, Recall@K, or RMSE, depending on the implemented method. Do not report these metrics unless they have been calculated on a documented test split. Recommendations are for demonstration and learning, not a production recommendation service.
 
-**Model Training and Evaluation:**
+## Screenshots
 
-Train machine learning models (e.g., cosine similarity for content-based filtering or matrix factorization for collaborative filtering).
+The original project screenshots are retained in the repository's previous documentation history. Add current screenshots here after verifying they match the latest application.
 
-Evaluate the system using metrics like Precision@K, Recall@K, or RMSE.
+## Author
 
-**Streamlit Interface:**
-
-Build an interactive web app where users can:
-
-Search for movies.
-
-Get recommendations based on their input.
-
-**Deployment:**
-
-Deploy the app .
-
-### Technologies Used:
-**Python:** Programming language
-
-**Pandas:** Used for data manipulation
-
-**streamlit :** Used to build and share interactive web apps for data visualization, machine learning, and data science projects. 
-
-**sklearn:** Used for train_test_split and LabelEncoder
-
-## Output of the project
-![Screenshot (8)](https://github.com/user-attachments/assets/7787b791-981c-48fa-8fe1-7d8a67421f4a)
-![Screenshot (9)](https://github.com/user-attachments/assets/2c6dd3e4-c563-4cd8-a757-c675067d2b9c)
-![Screenshot (10)](https://github.com/user-attachments/assets/b3552b3e-2d93-4f03-bcda-d4d77ad51806)
-![Screenshot (11)](https://github.com/user-attachments/assets/5ed3dadb-a172-4e9a-acd5-828630eca645)
-
+Janisha S · [GitHub](https://github.com/Janisha2005) · [LinkedIn](https://www.linkedin.com/in/s-janisha) · [Portfolio](https://janisha2005.github.io/Janisha-S-Portfolio/)
